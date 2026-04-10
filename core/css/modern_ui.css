@@ -504,3 +504,189 @@ a.tech-tag:hover {
     94% { opacity: 0.5; }
     96% { opacity: 0.9; }
 }
+
+/* ═══════════════════════════════════════
+   BROCHURE DOWNLOAD CTA
+═══════════════════════════════════════ */
+.btn-brochure {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 32px; border-radius: 50px; font-weight: 800;
+    font-size: 0.9rem; text-decoration: none; cursor: pointer;
+    background: transparent; color: var(--secondary);
+    border: 2px solid var(--secondary);
+    transition: all 0.3s ease; letter-spacing: 1px;
+}
+.btn-brochure:hover {
+    background: var(--secondary); color: #000;
+    box-shadow: 0 0 25px rgba(0,255,136,0.3);
+    transform: translateY(-2px);
+}
+.btn-brochure i { font-size: 1.1rem; }
+
+.brochure-banner {
+    background: linear-gradient(135deg, rgba(0,229,255,0.04), rgba(0,255,136,0.04));
+    border: 1px solid rgba(0,229,255,0.12);
+    border-radius: 16px; padding: 50px 40px;
+    text-align: center; position: relative; overflow: hidden;
+}
+.brochure-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(0,229,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+}
+.brochure-banner h3 {
+    font-size: 1.8rem; font-weight: 900; margin-bottom: 12px;
+    color: #fff; letter-spacing: -0.5px;
+}
+.brochure-banner p {
+    color: var(--text-muted); font-size: 0.95rem;
+    max-width: 600px; margin: 0 auto 30px; line-height: 1.6;
+}
+.brochure-banner .brochure-meta {
+    display: flex; gap: 30px; justify-content: center;
+    margin-bottom: 30px; flex-wrap: wrap;
+}
+.brochure-banner .brochure-meta span {
+    color: var(--text-dim); font-size: 0.75rem;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+}
+.brochure-banner .brochure-meta span i {
+    color: var(--primary); margin-right: 6px;
+}
+
+/* ═══════════════════════════════════════
+   CAPTCHA MODAL
+═══════════════════════════════════════ */
+.captcha-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(2,8,23,0.88);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.captcha-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.captcha-modal {
+    background: linear-gradient(160deg, #0a0e1a 0%, #060b18 100%);
+    border: 1px solid rgba(0,229,255,0.15);
+    border-radius: 16px; padding: 50px 40px;
+    max-width: 420px; width: 92%; text-align: center;
+    position: relative; box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+    animation: modalSlideIn 0.35s ease;
+}
+@keyframes modalSlideIn {
+    from { transform: translateY(30px) scale(0.95); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+.captcha-modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none; color: var(--text-dim);
+    font-size: 1.5rem; cursor: pointer; transition: color 0.2s;
+    line-height: 1;
+}
+.captcha-modal-close:hover { color: var(--primary); }
+
+.captcha-modal h3 {
+    font-size: 1.1rem; font-weight: 900; color: #fff;
+    letter-spacing: 3px; margin-bottom: 8px;
+}
+.captcha-modal .captcha-subtitle {
+    color: var(--text-muted); font-size: 0.85rem; margin-bottom: 30px; line-height: 1.5;
+}
+.captcha-canvas-wrap {
+    background: #050a14; border-radius: 8px;
+    padding: 12px; margin-bottom: 12px;
+    border: 1px solid rgba(0,229,255,0.08);
+}
+.captcha-canvas-wrap canvas {
+    display: block; margin: 0 auto; border-radius: 4px;
+}
+.captcha-refresh {
+    background: none; border: none; color: var(--primary);
+    font-size: 0.75rem; cursor: pointer; margin-bottom: 25px;
+    letter-spacing: 1px; font-weight: 700; transition: opacity 0.2s;
+}
+.captcha-refresh:hover { opacity: 0.7; }
+
+.captcha-otp-row {
+    display: flex; gap: 10px; justify-content: center; margin-bottom: 25px;
+}
+.captcha-otp-input {
+    width: 48px; height: 56px; text-align: center;
+    font-size: 1.4rem; font-weight: 900; letter-spacing: 0;
+    background: rgba(0,229,255,0.04);
+    border: 1.5px solid rgba(0,229,255,0.15);
+    border-radius: 8px; color: #fff; outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: 'Roboto Mono', monospace;
+    -moz-appearance: textfield;
+}
+.captcha-otp-input::-webkit-outer-spin-button,
+.captcha-otp-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.captcha-otp-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 12px rgba(0,229,255,0.2);
+}
+.captcha-otp-input.error {
+    border-color: #ff4444;
+    box-shadow: 0 0 12px rgba(255,68,68,0.2);
+}
+.captcha-otp-input.success {
+    border-color: var(--secondary);
+    box-shadow: 0 0 12px rgba(0,255,136,0.2);
+}
+
+.captcha-submit {
+    width: 100%; padding: 16px 30px; border: none; border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary), #00b8d4);
+    color: #000; font-weight: 900; font-size: 0.85rem;
+    letter-spacing: 2px; cursor: pointer;
+    transition: all 0.3s ease; display: flex;
+    align-items: center; justify-content: center; gap: 10px;
+}
+.captcha-submit:disabled {
+    opacity: 0.3; cursor: not-allowed;
+    filter: grayscale(0.5);
+}
+.captcha-submit:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,229,255,0.3);
+}
+
+.captcha-error-msg {
+    color: #ff4444; font-size: 0.78rem; margin-top: 15px;
+    font-weight: 700; letter-spacing: 1px;
+    min-height: 20px; transition: opacity 0.3s;
+}
+.captcha-footer-text {
+    color: var(--text-dim); font-size: 0.65rem;
+    margin-top: 20px; letter-spacing: 1px;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+.captcha-modal.shake { animation: shake 0.5s ease; }
+
+@keyframes successFlash {
+    0% { box-shadow: 0 0 0 rgba(0,255,136,0); }
+    50% { box-shadow: 0 0 40px rgba(0,255,136,0.3); }
+    100% { box-shadow: 0 0 0 rgba(0,255,136,0); }
+}
+.captcha-modal.success {
+    animation: successFlash 0.6s ease;
+    border-color: var(--secondary) !important;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .captcha-modal { padding: 35px 25px; }
+    .captcha-otp-input { width: 42px; height: 50px; font-size: 1.2rem; }
+    .captcha-otp-row { gap: 7px; }
+    .brochure-banner { padding: 35px 20px; }
+    .brochure-banner h3 { font-size: 1.4rem; }
+    .btn-brochure { padding: 14px 24px; font-size: 0.8rem; }
+}

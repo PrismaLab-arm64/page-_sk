@@ -230,4 +230,213 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* 7. TECHNICAL BRANDING */
     console.log('%c SK SOLUCIONES PRÁCTICAS | V11.0 DEPLOYED ', 'background: #050b16; color: #00e5ff; font-weight: 900; font-size: 14px; padding: 10px; border: 1px solid #00e5ff; border-radius: 4px;');
+
+    /* ═══════════════════════════════════════
+       8. BROCHURE CAPTCHA DOWNLOAD SYSTEM
+    ═══════════════════════════════════════ */
+    const captchaOverlay = document.getElementById('captcha-overlay');
+    if (captchaOverlay) {
+        const captchaModal = captchaOverlay.querySelector('.captcha-modal');
+        const captchaCanvas = document.getElementById('captcha-canvas');
+        const captchaInputs = captchaOverlay.querySelectorAll('.captcha-otp-input');
+        const captchaSubmit = document.getElementById('captcha-submit-btn');
+        const captchaError = document.getElementById('captcha-error');
+        const captchaRefresh = document.getElementById('captcha-refresh-btn');
+        const captchaClose = captchaOverlay.querySelector('.captcha-modal-close');
+
+        let currentCode = '';
+        let attempts = 0;
+        let locked = false;
+        const MAX_ATTEMPTS = 5;
+        const LOCKOUT_TIME = 30000;
+
+        // Generate random 5-digit code
+        function generateCode() {
+            currentCode = '';
+            for (let i = 0; i < 5; i++) {
+                currentCode += Math.floor(Math.random() * 10).toString();
+            }
+            drawCaptcha();
+        }
+
+        // Draw captcha on canvas with noise
+        function drawCaptcha() {
+            if (!captchaCanvas) return;
+            const ctx = captchaCanvas.getContext('2d');
+            const w = captchaCanvas.width = 260;
+            const h = captchaCanvas.height = 70;
+
+            // Background
+            ctx.fillStyle = '#050a14';
+            ctx.fillRect(0, 0, w, h);
+
+            // Noise dots
+            for (let i = 0; i < 120; i++) {
+                ctx.fillStyle = `rgba(0,229,255,${Math.random() * 0.15})`;
+                ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+            }
+
+            // Noise lines
+            for (let i = 0; i < 4; i++) {
+                ctx.strokeStyle = `rgba(0,229,255,${Math.random() * 0.12 + 0.03})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(Math.random() * w, Math.random() * h);
+                ctx.lineTo(Math.random() * w, Math.random() * h);
+                ctx.stroke();
+            }
+
+            // Draw each digit with randomized position & rotation
+            const charWidth = w / 6;
+            currentCode.split('').forEach((char, i) => {
+                ctx.save();
+                const x = charWidth * (i + 0.7);
+                const y = h / 2 + (Math.random() * 10 - 5);
+                const rotation = (Math.random() - 0.5) * 0.4;
+
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                ctx.font = `${Math.floor(Math.random() * 8 + 28)}px 'Roboto Mono', monospace`;
+                ctx.fillStyle = `rgba(0,229,255,${Math.random() * 0.3 + 0.7})`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(char, 0, 0);
+                ctx.restore();
+            });
+
+            // Extra distortion circles
+            for (let i = 0; i < 3; i++) {
+                ctx.strokeStyle = `rgba(0,255,136,${Math.random() * 0.08})`;
+                ctx.beginPath();
+                ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 30 + 10, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+        }
+
+        // OTP input handling - auto advance
+        captchaInputs.forEach((input, idx) => {
+            input.addEventListener('input', (e) => {
+                const val = e.target.value;
+                if (val.length > 1) e.target.value = val.slice(-1);
+                if (val && idx < captchaInputs.length - 1) {
+                    captchaInputs[idx + 1].focus();
+                }
+                checkSubmitReady();
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+                    captchaInputs[idx - 1].focus();
+                }
+                if (e.key === 'Enter') {
+                    captchaSubmit.click();
+                }
+            });
+            // Only allow digits
+            input.addEventListener('keypress', (e) => {
+                if (!/[0-9]/.test(e.key)) e.preventDefault();
+            });
+        });
+
+        function checkSubmitReady() {
+            const filled = Array.from(captchaInputs).every(i => i.value.length === 1);
+            captchaSubmit.disabled = !filled || locked;
+        }
+
+        function clearInputs() {
+            captchaInputs.forEach(i => {
+                i.value = '';
+                i.classList.remove('error', 'success');
+            });
+            captchaSubmit.disabled = true;
+            captchaError.textContent = '';
+        }
+
+        function openModal() {
+            if (locked) return;
+            captchaOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            generateCode();
+            clearInputs();
+            setTimeout(() => captchaInputs[0].focus(), 350);
+        }
+
+        function closeModal() {
+            captchaOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Open modal from any brochure CTA
+        document.querySelectorAll('[data-brochure-trigger]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal();
+            });
+        });
+
+        // Close
+        captchaClose.addEventListener('click', closeModal);
+        captchaOverlay.addEventListener('click', (e) => {
+            if (e.target === captchaOverlay) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && captchaOverlay.classList.contains('active')) closeModal();
+        });
+
+        // Refresh code
+        captchaRefresh.addEventListener('click', () => {
+            generateCode();
+            clearInputs();
+            captchaInputs[0].focus();
+        });
+
+        // Submit verification
+        captchaSubmit.addEventListener('click', () => {
+            if (locked) return;
+            const userCode = Array.from(captchaInputs).map(i => i.value).join('');
+
+            if (userCode === currentCode) {
+                // SUCCESS
+                captchaInputs.forEach(i => i.classList.add('success'));
+                captchaModal.classList.add('success');
+                captchaError.style.color = 'var(--secondary)';
+                captchaError.textContent = '✓ VERIFICACIÓN EXITOSA — DESCARGANDO...';
+
+                setTimeout(() => {
+                    const link = document.createElement('a');
+                    link.href = 'brochure-sk-soluciones.pdf';
+                    link.download = 'SK_Soluciones_Practicas_Brochure_2025.pdf';
+                    link.click();
+                    setTimeout(closeModal, 800);
+                    captchaModal.classList.remove('success');
+                    attempts = 0;
+                }, 600);
+            } else {
+                // FAIL
+                attempts++;
+                captchaInputs.forEach(i => i.classList.add('error'));
+                captchaModal.classList.add('shake');
+                setTimeout(() => captchaModal.classList.remove('shake'), 500);
+
+                if (attempts >= MAX_ATTEMPTS) {
+                    locked = true;
+                    captchaError.textContent = `⚠ BLOQUEADO — Demasiados intentos. Espere 30 segundos.`;
+                    captchaSubmit.disabled = true;
+                    setTimeout(() => {
+                        locked = false;
+                        attempts = 0;
+                        generateCode();
+                        clearInputs();
+                        captchaError.textContent = '';
+                    }, LOCKOUT_TIME);
+                } else {
+                    captchaError.textContent = `✗ CÓDIGO INCORRECTO — Intento ${attempts}/${MAX_ATTEMPTS}`;
+                    setTimeout(() => {
+                        generateCode();
+                        clearInputs();
+                        captchaInputs[0].focus();
+                    }, 1200);
+                }
+            }
+        });
+    }
 });
