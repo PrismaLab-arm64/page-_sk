@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /core/php/
+Disallow: /core/data/
+Sitemap: https://sksolucionespracticas.com/sitemap.xml

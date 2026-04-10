@@ -1,0 +1,22 @@
+# Archivos pesados (no necesarios para el sitio web)
+*.pdf
+sk_soluciones_v2.2_SEO_Optimized.zip
+forensic_tech_unified_diagram_1774641941910.png
+
+# Editor/Tool configs
+.claude/
+.vscode/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Markdown documentation (already deployed as HTML)
+Tema_Matematicas_Justicia.md
+
+# Temp files
+*.tmp
+*.bak
+*.log
